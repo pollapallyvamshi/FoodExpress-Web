@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>{{ restaurant.name }} Menu</h2>
+
+<div class="row">
+
+{% for food in foods %}
+
+<div class="col-md-4 mb-4">
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<h4>{{ food.name }}</h4>
+
+<p>{{ food.description }}</p>
+
+<h5>₹ {{ food.price }}</h5>
+
+<a href="/add-to-cart/{{ food.id }}/" class="btn btn-success">
+    Add to Cart
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<h4>No Food Items Available</h4>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Checkout</h2>
+
+<table class="table">
+
+<tr>
+<th>Food</th>
+<th>Quantity</th>
+<th>Price</th>
+</tr>
+
+{% for item in cart_items %}
+
+<tr>
+
+<td>{{ item.food_item.name }}</td>
+
+<td>{{ item.quantity }}</td>
+
+<td>₹ {{ item.food_item.price }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<h3>Total Amount : ₹ {{ total }}</h3>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<button class="btn btn-success btn-lg">
+
+Place Order
+
+</button>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">🛒 My Cart</h2>
+
+<table class="table table-bordered table-hover">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Food</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Item Total</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for item in cart_items %}
+
+    <tr>
+
+        <td>{{ item.food_item.name }}</td>
+
+        <td>₹ {{ item.food_item.price }}</td>
+
+        <td>
+
+            <a href="/decrease/{{ item.id }}/" class="btn btn-warning btn-sm">-</a>
+
+            <strong class="mx-2">{{ item.quantity }}</strong>
+
+            <a href="/increase/{{ item.id }}/" class="btn btn-success btn-sm">+</a>
+
+        </td>
+
+        <td>
+            ₹ {{ item.food_item.price|floatformat:2 }}
+        </td>
+
+        <td>
+            <a href="/remove/{{ item.id }}/" class="btn btn-danger btn-sm">
+                Remove
+            </a>
+        </td>
+
+    </tr>
+
+    {% empty %}
+
+    <tr>
+        <td colspan="5" class="text-center">
+            Your cart is empty.
+        </td>
+    </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+<h3 class="text-end">
+    Grand Total: ₹ {{ total }}
+</h3>
+
+<a href="/restaurants/" class="btn btn-primary">
+    Continue Shopping
+</a>
+<a href="/checkout/" class="btn btn-success">
+    Proceed to Checkout
+</a>
+
+{% endblock %}

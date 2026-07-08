@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2 class="mb-4">Restaurants</h2>
+
+<div class="row">
+
+{% for restaurant in restaurants %}
+
+<div class="col-md-4 mb-4">
+
+<div class="card shadow">
+
+<div class="card-body">
+
+<h4>{{ restaurant.name }}</h4>
+
+<p>
+<strong>Address:</strong><br>
+{{ restaurant.address }}
+</p>
+
+<p>
+<strong>Phone:</strong>
+{{ restaurant.phone }}
+</p>
+
+<p>
+⭐ {{ restaurant.rating }}
+</p>
+
+<a href="/menu/{{ restaurant.id }}/" class="btn btn-danger">
+    View Menu
+</a>
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<h4>No Restaurants Available</h4>
+
+{% endfor %}
+
+</div>
+
+{% endblock %}
