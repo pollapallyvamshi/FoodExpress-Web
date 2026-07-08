@@ -5,7 +5,11 @@ from .forms import RegisterForm
 
 from .models import Restaurant, FoodItem,Cart,Order
 def home(request):
-    return render(request, 'home.html')
+    restaurants = Restaurant.objects.all()[:6]
+
+    return render(request, 'home.html', {
+        'restaurants': restaurants
+    })
 
 def register(request):
 

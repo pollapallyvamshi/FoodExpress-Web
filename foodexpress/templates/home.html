@@ -2,12 +2,113 @@
 
 {% block content %}
 
-<h1>Welcome to FoodExpress</h1>
+<!-- Hero Section -->
 
-<p>Order your favourite food online.</p>
+<div class="p-5 mb-5 bg-dark text-white rounded text-center">
 
-<a href="/register/" class="btn btn-success">Register</a>
+    <h1 class="display-4">
+        🍔 Welcome to FoodExpress
+    </h1>
 
-<a href="/admin/" class="btn btn-primary">Admin Panel</a>
+    <p class="lead">
+        Delicious food delivered to your doorstep.
+    </p>
+
+    <a href="/restaurants/" class="btn btn-warning btn-lg">
+        Browse Restaurants
+    </a>
+
+</div>
+
+<!-- Restaurants -->
+
+<h2 class="mb-4">
+    ⭐ Popular Restaurants
+</h2>
+
+<div class="row">
+
+{% for restaurant in restaurants %}
+
+<div class="col-md-4 mb-4">
+
+<div class="card shadow h-100">
+
+{% if restaurant.image %}
+<img src="{{ restaurant.image.url }}"
+class="card-img-top"
+style="height:220px;object-fit:cover;">
+{% endif %}
+
+<div class="card-body">
+
+<h4>{{ restaurant.name }}</h4>
+
+<p>{{ restaurant.address }}</p>
+
+<p>⭐ {{ restaurant.rating }}</p>
+
+<a href="/menu/{{ restaurant.id }}/"
+class="btn btn-primary">
+
+View Menu
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+<!-- Why Choose Us -->
+
+<div class="mt-5">
+
+<h2 class="text-center mb-4">
+
+Why Choose FoodExpress?
+
+</h2>
+
+<div class="row text-center">
+
+<div class="col-md-4">
+
+<h1>🚚</h1>
+
+<h4>Fast Delivery</h4>
+
+<p>Quick and reliable delivery service.</p>
+
+</div>
+
+<div class="col-md-4">
+
+<h1>🍽️</h1>
+
+<h4>Quality Food</h4>
+
+<p>Fresh meals from trusted restaurants.</p>
+
+</div>
+
+<div class="col-md-4">
+
+<h1>💳</h1>
+
+<h4>Secure Payment</h4>
+
+<p>Safe and easy checkout experience.</p>
+
+</div>
+
+</div>
+
+</div>
 
 {% endblock %}
