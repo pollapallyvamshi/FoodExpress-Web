@@ -5,7 +5,15 @@ from .forms import RegisterForm
 
 from .models import Restaurant, FoodItem,Cart,Order
 def home(request):
-    restaurants = Restaurant.objects.all()[:6]
+
+    search = request.GET.get('search')
+
+    if search:
+        restaurants = Restaurant.objects.filter(
+            name__icontains=search
+        )
+    else:
+        restaurants = Restaurant.objects.all()
 
     return render(request, 'home.html', {
         'restaurants': restaurants

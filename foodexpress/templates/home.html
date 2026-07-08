@@ -21,10 +21,38 @@
 </div>
 
 <!-- Restaurants -->
+ <form method="GET" class="mb-5">
 
-<h2 class="mb-4">
-    ⭐ Popular Restaurants
-</h2>
+<div class="input-group">
+
+<input
+type="text"
+name="search"
+class="form-control"
+placeholder="Search restaurants..."
+value="{{ request.GET.search }}">
+
+<button class="btn btn-warning">
+
+Search
+
+</button>
+
+</div>
+
+</form>
+
+<div class="mb-2">
+
+⭐ ⭐ ⭐ ⭐ ⭐
+
+<span class="text-success">
+
+{{ restaurant.rating }}
+
+</span>
+
+</div>
 
 <div class="row">
 
