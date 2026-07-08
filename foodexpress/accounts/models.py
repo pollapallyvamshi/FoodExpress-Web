@@ -19,6 +19,12 @@ class Restaurant(models.Model):
     phone = models.CharField(max_length=15)
     email = models.EmailField()
     rating = models.DecimalField(max_digits=2, decimal_places=1)
+    image = models.ImageField(upload_to='restaurants/', blank=True, null=True)
+    image = models.ImageField(
+        upload_to='restaurants/',
+        blank=True,
+        null=True
+    )
 
     def __str__(self):
         return self.name
@@ -36,6 +42,11 @@ class FoodItem(models.Model):
     description = models.TextField()
     price = models.DecimalField(max_digits=8, decimal_places=2)
     available = models.BooleanField(default=True)
+    image = models.ImageField(
+        upload_to='foods/',
+        blank=True,
+        null=True
+    )
 
     def __str__(self):
         return self.name

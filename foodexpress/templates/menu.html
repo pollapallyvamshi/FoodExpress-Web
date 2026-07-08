@@ -10,23 +10,32 @@
 
 <div class="col-md-4 mb-4">
 
-<div class="card shadow">
+    <div class="card shadow h-100">
 
-<div class="card-body">
+        {% if food.image %}
+        <img src="{{ food.image.url }}"
+             class="card-img-top"
+             style="height:220px; object-fit:cover;">
+        {% endif %}
 
-<h4>{{ food.name }}</h4>
+        <div class="card-body">
 
-<p>{{ food.description }}</p>
+            <h4>{{ food.name }}</h4>
 
-<h5>₹ {{ food.price }}</h5>
+            <p>{{ food.description }}</p>
 
-<a href="/add-to-cart/{{ food.id }}/" class="btn btn-success">
-    Add to Cart
-</a>
+            <h5 class="text-success">
+                ₹ {{ food.price }}
+            </h5>
 
-</div>
+            <a href="/add-to-cart/{{ food.id }}/"
+               class="btn btn-success">
+                Add to Cart
+            </a>
 
-</div>
+        </div>
+
+    </div>
 
 </div>
 

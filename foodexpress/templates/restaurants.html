@@ -8,38 +8,37 @@
 
 {% for restaurant in restaurants %}
 
+
 <div class="col-md-4 mb-4">
 
-<div class="card shadow">
+    <div class="card shadow h-100">
 
-<div class="card-body">
+        {% if restaurant.image %}
+        <img src="{{ restaurant.image.url }}"
+             class="card-img-top"
+             style="height:220px; object-fit:cover;">
+        {% endif %}
 
-<h4>{{ restaurant.name }}</h4>
+        <div class="card-body">
 
-<p>
-<strong>Address:</strong><br>
-{{ restaurant.address }}
-</p>
+            <h4>{{ restaurant.name }}</h4>
 
-<p>
-<strong>Phone:</strong>
-{{ restaurant.phone }}
-</p>
+            <p>{{ restaurant.address }}</p>
 
-<p>
-⭐ {{ restaurant.rating }}
-</p>
+            <p>⭐ {{ restaurant.rating }}</p>
 
-<a href="/menu/{{ restaurant.id }}/" class="btn btn-danger">
-    View Menu
-</a>
-</a>
+            <a href="/menu/{{ restaurant.id }}/"
+               class="btn btn-primary">
+               View Menu
+            </a>
 
-</div>
+        </div>
+
+    </div>
 
 </div>
 
-</div>
+
 
 {% empty %}
 
