@@ -4,8 +4,10 @@ from django.contrib.auth import login,authenticate,logout
 from .forms import RegisterForm
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
-
 from .models import Restaurant, FoodItem,Cart,Order,Customer
+
+
+
 def home(request):
 
     search = request.GET.get('search')
