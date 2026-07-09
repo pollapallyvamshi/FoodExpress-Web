@@ -2,8 +2,10 @@ from django.shortcuts import render, redirect
 from django.contrib.auth.models import User
 from django.contrib.auth import login,authenticate,logout
 from .forms import RegisterForm
+from django.contrib.auth.decorators import login_required
+from django.contrib import messages
 
-from .models import Restaurant, FoodItem,Cart,Order
+from .models import Restaurant, FoodItem,Cart,Order,Customer
 def home(request):
 
     search = request.GET.get('search')
@@ -20,26 +22,27 @@ def home(request):
     })
 
 def register(request):
-
     if request.method == "POST":
-
         form = RegisterForm(request.POST)
 
         if form.is_valid():
-
             user = form.save()
 
-            login(request, user)
+            Customer.objects.create(
+                name=user.get_full_name() or user.username,
+                email=user.email,
+                phone="",
+                address="",
+                password=""
+            )
 
+            login(request, user)
             return redirect('/')
 
     else:
-
         form = RegisterForm()
 
-    return render(request, 'register.html', {
-        'form': form
-    })
+    return render(request, 'register.html', {'form': form})
 
 
 def login_user(request):
@@ -60,13 +63,13 @@ def login_user(request):
             login(request, user)
 
             return redirect('/')
-
+        messages.success(request, "Login successful!")
     return render(request, 'login.html')
 
 def logout_user(request):
 
     logout(request)
-
+    messages.success(request, "Logged out successfully!")
     return redirect('/')
 
         
@@ -76,6 +79,10 @@ def restaurants(request):
     return render(request, 'restaurants.html', {
         'restaurants': restaurants
     })
+
+
+
+
 def menu(request, restaurant_id):
     restaurant = Restaurant.objects.get(id=restaurant_id)
     foods = FoodItem.objects.filter(restaurant=restaurant)
@@ -85,10 +92,24 @@ def menu(request, restaurant_id):
         'foods': foods,
     })
 
-from .models import Cart, FoodItem, Customer
 
+
+
+
+
+@login_required
 def add_to_cart(request, food_id):
-    customer = Customer.objects.first()    # Temporary (we'll use login later)
+
+    customer, created = Customer.objects.get_or_create(
+        email=request.user.email,
+        defaults={
+            'name': request.user.get_full_name() or request.user.username,
+            'phone': '',
+            'address': '',
+            'password': ''
+        }
+    )
+
     food = FoodItem.objects.get(id=food_id)
 
     cart_item, created = Cart.objects.get_or_create(
@@ -101,18 +122,30 @@ def add_to_cart(request, food_id):
         cart_item.quantity += 1
         cart_item.save()
 
+    messages.success(request, "Item added to cart successfully!")
+
     return redirect('/cart/')
 
 
+@login_required
 def cart(request):
-    customer = Customer.objects.first()
+
+    customer, created = Customer.objects.get_or_create(
+        email=request.user.email,
+        defaults={
+            'name': request.user.get_full_name() or request.user.username,
+            'phone': '',
+            'address': '',
+            'password': ''
+        }
+    )
 
     cart_items = Cart.objects.filter(customer=customer)
 
-    total = 0
-
-    for item in cart_items:
-        total += item.food_item.price * item.quantity
+    total = sum(
+        item.food_item.price * item.quantity
+        for item in cart_items
+    )
 
     return render(request, 'cart.html', {
         'cart_items': cart_items,
@@ -146,15 +179,28 @@ def remove_from_cart(request, cart_id):
 
 
 
-
+@login_required
 def checkout(request):
-    customer = Customer.objects.first()
+
+    customer, created = Customer.objects.get_or_create(
+        email=request.user.email,
+        defaults={
+            'name': request.user.get_full_name() or request.user.username,
+            'phone': '',
+            'address': '',
+            'password': ''
+        }
+    )
 
     cart_items = Cart.objects.filter(customer=customer)
 
-    total = sum(item.food_item.price * item.quantity for item in cart_items)
+    total = sum(
+        item.food_item.price * item.quantity
+        for item in cart_items
+    )
 
     if request.method == "POST":
+
         Order.objects.create(
             customer=customer,
             total_amount=total,
@@ -163,28 +209,7 @@ def checkout(request):
 
         cart_items.delete()
 
-        return redirect('/orders/')
-
-    return render(request, 'checkout.html', {
-        'cart_items': cart_items,
-        'total': total
-    })
-
-def checkout(request):
-    customer = Customer.objects.first()
-
-    cart_items = Cart.objects.filter(customer=customer)
-
-    total = sum(item.food_item.price * item.quantity for item in cart_items)
-
-    if request.method == "POST":
-        Order.objects.create(
-            customer=customer,
-            total_amount=total,
-            status="Pending"
-        )
-
-        cart_items.delete()
+        messages.success(request, "Order placed successfully!")
 
         return redirect('/orders/')
 
@@ -193,8 +218,20 @@ def checkout(request):
         'total': total
     })
 
+
+ 
+@login_required
 def orders(request):
-    customer = Customer.objects.first()
+
+    customer, created = Customer.objects.get_or_create(
+        email=request.user.email,
+        defaults={
+            'name': request.user.get_full_name() or request.user.username,
+            'phone': '',
+            'address': '',
+            'password': ''
+        }
+    )
 
     orders = Order.objects.filter(customer=customer).order_by('-order_date')
 

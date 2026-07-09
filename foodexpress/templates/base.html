@@ -73,8 +73,26 @@ Register
 
 <div class="container mt-4">
     {% block content %}
+    {% if messages %}
+
+{% for message in messages %}
+
+<div class="alert alert-success">
+
+{{ message }}
+
+</div>
+
+{% endfor %}
+
+{% endif %}
     {% endblock %}
 </div>
+<footer class="bg-dark text-white text-center py-3 mt-5">
+    <p class="mb-0">
+        © 2026 FoodExpress | Developed by Vamshi
+    </p>
+</footer>
 
 </body>
 </html>

@@ -4,6 +4,8 @@
 
 <h2 class="mb-4">🛒 My Cart</h2>
 
+{% if cart_items %}
+
 <table class="table table-bordered table-hover">
 
     <thead class="table-dark">
@@ -27,13 +29,11 @@
         <td>₹ {{ item.food_item.price }}</td>
 
         <td>
-
             <a href="/decrease/{{ item.id }}/" class="btn btn-warning btn-sm">-</a>
 
             <strong class="mx-2">{{ item.quantity }}</strong>
 
             <a href="/increase/{{ item.id }}/" class="btn btn-success btn-sm">+</a>
-
         </td>
 
         <td>
@@ -46,14 +46,6 @@
             </a>
         </td>
 
-    </tr>
-
-    {% empty %}
-
-    <tr>
-        <td colspan="5" class="text-center">
-            Your cart is empty.
-        </td>
     </tr>
 
     {% endfor %}
@@ -69,8 +61,23 @@
 <a href="/restaurants/" class="btn btn-primary">
     Continue Shopping
 </a>
+
 <a href="/checkout/" class="btn btn-success">
     Proceed to Checkout
 </a>
+
+{% else %}
+
+<div class="text-center mt-5">
+
+    <h3>Your cart is empty</h3>
+
+    <a href="/restaurants/" class="btn btn-primary">
+        Browse Restaurants
+    </a>
+
+</div>
+
+{% endif %}
 
 {% endblock %}
