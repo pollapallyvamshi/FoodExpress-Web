@@ -1,0 +1,1 @@
+web: gunicorn foodexpress.wsgi:application
