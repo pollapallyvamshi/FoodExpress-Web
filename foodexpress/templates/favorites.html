@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<h2>❤ My Favorites</h2>
+
+{% if favorites %}
+
+<div class="row">
+
+{% for item in favorites %}
+
+<div class="col-md-4">
+
+<div class="card mb-3">
+
+<img src="{{ item.food_item.image.url }}"
+     class="card-img-top">
+
+<div class="card-body">
+
+<h5>{{ item.food_item.name }}</h5>
+
+<p>₹ {{ item.food_item.price }}</p>
+
+<a href="/add-to-cart/{{ item.food_item.id }}/"
+   class="btn btn-success">
+
+Add to Cart
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+{% else %}
+
+<h4>No favorite foods yet.</h4>
+
+{% endif %}
+
+</div>
+
+{% endblock %}

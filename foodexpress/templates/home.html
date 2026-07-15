@@ -2,57 +2,70 @@
 
 {% block content %}
 
-<!-- Hero Section -->
+<div class="p-5 mb-5 rounded text-center text-white"
+style="background:linear-gradient(135deg,#ff512f,#dd2476);">
 
-<div class="p-5 mb-5 bg-dark text-white rounded text-center">
+<h1 class="display-4 fw-bold">
+🍽 Welcome to VamshiEats
+</h1>
 
-    <h1 class="display-4">
-        🍔 Welcome to FoodExpress
-    </h1>
+<p class="lead">
+Order Delicious Food From Your Favourite Restaurants
+</p>
 
-    <p class="lead">
-        Delicious food delivered to your doorstep.
-    </p>
+<a href="/restaurants/" class="btn btn-light btn-lg mt-3">
 
-    <a href="/restaurants/" class="btn btn-warning btn-lg">
-        Browse Restaurants
-    </a>
+Browse Restaurants
 
-</div>
-
-<!-- Restaurants -->
- <form method="GET" class="mb-5">
-
-<div class="input-group">
-
-<input
-type="text"
-name="search"
-class="form-control"
-placeholder="Search restaurants..."
-value="{{ request.GET.search }}">
-
-<button class="btn btn-warning">
-
-Search
-
-</button>
+</a>
 
 </div>
 
-</form>
+<div class="row text-center mb-5">
 
-<div class="mb-2">
+<div class="col-md-4">
 
-⭐ ⭐ ⭐ ⭐ ⭐
+<h1>🍔</h1>
 
-<span class="text-success">
+<h4>Best Restaurants</h4>
 
-{{ restaurant.rating }}
-
-</span>
+<p>
+Discover top-rated restaurants near you.
+</p>
 
 </div>
+
+<div class="col-md-4">
+
+<h1>🚀</h1>
+
+<h4>Fast Delivery</h4>
+
+<p>
+Quick and reliable food delivery.
+</p>
+
+</div>
+
+<div class="col-md-4">
+
+<h1>⭐</h1>
+
+<h4>Quality Food</h4>
+
+<p>
+Fresh food prepared with quality ingredients.
+</p>
+
+</div>
+
+</div>
+
+<h2 class="mb-4">
+
+Popular Restaurants
+
+</h2>
 
 <div class="row">
 
@@ -60,24 +73,33 @@ Search
 
 <div class="col-md-4 mb-4">
 
-<div class="card shadow h-100">
+<div class="card h-100 shadow">
 
 {% if restaurant.image %}
+
 <img src="{{ restaurant.image.url }}"
 class="card-img-top"
-style="height:220px;object-fit:cover;">
+height="220">
+
 {% endif %}
 
 <div class="card-body">
 
-<h4>{{ restaurant.name }}</h4>
+<h4>
 
-<p>{{ restaurant.address }}</p>
+{{ restaurant.name }}
 
-<p>⭐ {{ restaurant.rating }}</p>
+</h4>
 
-<a href="/menu/{{ restaurant.id }}/"
-class="btn btn-primary">
+<p>
+
+{{ restaurant.address }}
+
+</p>
+
+<a href="{% url 'menu' restaurant.id %}"
+
+class="btn btn-danger">
 
 View Menu
 
@@ -89,53 +111,15 @@ View Menu
 
 </div>
 
+{% empty %}
+
+<div class="alert alert-warning">
+
+No Restaurants Available
+
+</div>
+
 {% endfor %}
-
-</div>
-
-<!-- Why Choose Us -->
-
-<div class="mt-5">
-
-<h2 class="text-center mb-4">
-
-Why Choose FoodExpress?
-
-</h2>
-
-<div class="row text-center">
-
-<div class="col-md-4">
-
-<h1>🚚</h1>
-
-<h4>Fast Delivery</h4>
-
-<p>Quick and reliable delivery service.</p>
-
-</div>
-
-<div class="col-md-4">
-
-<h1>🍽️</h1>
-
-<h4>Quality Food</h4>
-
-<p>Fresh meals from trusted restaurants.</p>
-
-</div>
-
-<div class="col-md-4">
-
-<h1>💳</h1>
-
-<h4>Secure Payment</h4>
-
-<p>Safe and easy checkout experience.</p>
-
-</div>
-
-</div>
 
 </div>
 

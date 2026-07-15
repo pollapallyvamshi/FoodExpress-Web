@@ -2,48 +2,92 @@
 
 {% block content %}
 
-<h2>{{ restaurant.name }} Menu</h2>
+<div class="container mt-4">
+
+<div class="text-center mb-5">
+
+<h1>{{ restaurant.name }}</h1>
+
+<p class="text-muted">
+📍 {{ restaurant.address }}
+</p>
+
+</div>
 
 <div class="row">
+<div class="mb-3">
+
+<a href="{% url 'menu' restaurant.id %}"
+class="btn btn-outline-dark btn-sm">
+All
+</a>
+
+{% for category in categories %}
+
+<a href="?category={{ category.id }}"
+class="btn btn-outline-primary btn-sm">
+
+{{ category.name }}
+
+</a>
+
+{% endfor %}
+
+</div>
 
 {% for food in foods %}
 
 <div class="col-md-4 mb-4">
 
-    <div class="card shadow h-100">
+<div class="card shadow h-100">
 
-        {% if food.image %}
-        <img src="{{ food.image.url }}"
-             class="card-img-top"
-             style="height:220px; object-fit:cover;">
-        {% endif %}
+{% if food.image %}
+<img src="{{ food.image.url }}"
+class="card-img-top"
+style="height:220px;object-fit:cover;">
+{% else %}
+<img src="https://via.placeholder.com/400x220?text=Food"
+class="card-img-top">
+{% endif %}
 
-        <div class="card-body">
+<div class="card-body">
 
-            <h4>{{ food.name }}</h4>
+<h4>{{ food.name }}</h4>
 
-            <p>{{ food.description }}</p>
+<p>{{ food.description }}</p>
 
-            <h5 class="text-success">
-                ₹ {{ food.price }}
-            </h5>
+<h5 class="text-danger">
+₹{{ food.price }}
+</h5>
 
-            <a href="/add-to-cart/{{ food.id }}/"
-               class="btn btn-success">
-                Add to Cart
-            </a>
+<a href="{% url 'add_to_cart' food.id %}"
+class="btn btn-success w-100">
 
-        </div>
+🛒 Add to Cart
 
-    </div>
+</a>
+
+</div>
+
+</div>
 
 </div>
 
 {% empty %}
 
-<h4>No Food Items Available</h4>
+<div class="col-12">
+
+<div class="alert alert-warning">
+
+No food items available.
+
+</div>
+
+</div>
 
 {% endfor %}
+
+</div>
 
 </div>
 

@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<h2>{{ restaurant.name }} - Food Management</h2>
+
+<a href="{% url 'add_food' restaurant.id %}" class="btn btn-success mb-3">
+    ➕ Add New Food
+</a>
+
+<table class="table table-bordered table-hover">
+
+<thead class="table-dark">
+
+<tr>
+    <th>ID</th>
+    <th>Food</th>
+    <th>Category</th>
+    <th>Price</th>
+    <th>Actions</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for food in foods %}
+
+<tr>
+
+<td>{{ food.id }}</td>
+
+<td>{{ food.name }}</td>
+
+<td>{{ food.category.name }}</td>
+
+<td>₹{{ food.price }}</td>
+
+<td>
+
+<a href="{% url 'edit_food' food.id %}" class="btn btn-warning btn-sm">
+✏️ Edit
+</a>
+<a href="{% url 'delete_food' food.id %}"
+class="btn btn-danger btn-sm"
+onclick="return confirm('Delete this food item?')">
+🗑 Delete
+</a>
+
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="5" class="text-center">
+
+No Food Items Found
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

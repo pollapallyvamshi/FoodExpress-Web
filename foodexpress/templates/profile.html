@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>My Profile</h2>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button class="btn btn-primary">
+        Update Profile
+    </button>
+    <a href="{% url 'edit_profile' %}"
+class="btn btn-primary">
+
+Edit Profile
+
+</a>
+
+</form>
+
+{% endblock %}

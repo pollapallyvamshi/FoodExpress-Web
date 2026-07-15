@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<h2>🍽 Restaurant Dashboard</h2>
+<a href="{% url 'restaurant_orders' %}" class="btn btn-primary mb-3">
+📦 View Orders
+</a>
+<table class="table table-bordered">
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+<th>Name</th>
+<th>Address</th>
+<th>Action</th>
+
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for restaurant in restaurants %}
+
+<tr>
+
+<td>{{ restaurant.id }}</td>
+
+<td>{{ restaurant.name }}</td>
+
+<td>{{ restaurant.address }}</td>
+
+<td>
+
+<a href="{% url 'manage_foods' restaurant.id %}"
+class="btn btn-success">
+Manage Foods
+</a>
+<a href="{% url 'add_food' %}"
+class="btn btn-success">
+
+➕ Add Food
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+{% endblock %}

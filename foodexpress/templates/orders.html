@@ -2,85 +2,115 @@
 
 {% block content %}
 
-<h2 class="mb-4">📦 My Orders</h2>
+<div class="container mt-4">
 
-<table class="table table-bordered table-hover">
+    <h2 class="mb-4">📦 My Orders</h2>
 
-    <thead class="table-dark">
+    <table class="table table-bordered table-hover align-middle">
 
-    <tr>
+        <thead class="table-dark">
+            <tr>
+                <th>Order ID</th>
+                <th>Date</th>
+                <th>Total Amount</th>
+                <th>Status</th>
+                <th>Payment</th>
+            </tr>
+        </thead>
 
-        <th>Order ID</th>
-        <th>Date</th>
-        <th>Total Amount</th>
-        <th>Status</th>
+        <tbody>
+   
 
-    </tr>
-
-    </thead>
-
-    <tbody>
-
-    {% for order in orders %}
-
-    <tr>
-
-        <td>#{{ order.id }}</td>
-
-        <td>{{ order.order_date }}</td>
-
-        <td>₹ {{ order.total_amount }}</td>
-
-        <td>
-
-            {% if order.status == "Pending" %}
-
-            <span class="badge bg-warning text-dark">
-                Pending
-            </span>
-
-            {% elif order.status == "Preparing" %}
-
-            <span class="badge bg-primary">
-                Preparing
-            </span>
-
-            {% elif order.status == "Out for Delivery" %}
-
-            <span class="badge bg-info">
-                Out for Delivery
-            </span>
-
-            {% else %}
-
-            <span class="badge bg-success">
-                Delivered
-            </span>
-
-            {% endif %}
-
-        </td>
-
-    </tr>
-
-    {% empty %}
-
-    <tr>
-
-        <td colspan="4" class="text-center">
-            No Orders Found
-        </td>
-
-    </tr>
-
-    {% endfor %}
-
-    </tbody>
-
-</table>
-
-<a href="/restaurants/" class="btn btn-primary">
-    Continue Shopping
+        {% for order in orders %}
+    
+        <tr>
+        <a href="{% url 'download_invoice' order.id %}"
+   class="btn btn-primary">
+    Download Invoice
 </a>
+
+            <td><a href="{% url 'order_details' order.id %}">#{{ order.id }}</a></td>
+
+            <td>{{ order.order_date|date:"d M Y, h:i A" }}</td>
+
+            <td><strong>₹ {{ order.total_amount }}</strong></td>
+            <td>{{ order.payment_method }}</td>
+
+            <td>
+
+                {% if order.status == "Pending" %}
+
+                    <span class="badge bg-warning text-dark">Pending</span>
+
+                    <div class="progress mt-2">
+                        <div class="progress-bar bg-warning"
+                             style="width:25%">
+                            25%
+                        </div>
+                    </div>
+
+                {% elif order.status == "Preparing" %}
+
+                    <span class="badge bg-primary">Preparing</span>
+
+                    <div class="progress mt-2">
+                        <div class="progress-bar bg-primary"
+                             style="width:50%">
+                            50%
+                        </div>
+                    </div>
+
+                {% elif order.status == "Out for Delivery" %}
+
+                    <span class="badge bg-info">
+                        Out for Delivery
+                    </span>
+
+                    <div class="progress mt-2">
+                        <div class="progress-bar bg-info"
+                             style="width:75%">
+                            75%
+                        </div>
+                    </div>
+
+                {% elif order.status == "Delivered" %}
+
+                    <span class="badge bg-success">
+                        Delivered
+                    </span>
+
+                    <div class="progress mt-2">
+                        <div class="progress-bar bg-success"
+                             style="width:100%">
+                            Delivered
+                        </div>
+                    </div>
+
+
+                {% endif %}
+
+            </td>
+
+        </tr>
+
+        {% empty %}
+
+        <tr>
+            <td colspan="4" class="text-center">
+                No Orders Found
+            </td>
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    <a href="/restaurants/" class="btn btn-primary">
+        Continue Shopping
+    </a>
+
+</div>
 
 {% endblock %}

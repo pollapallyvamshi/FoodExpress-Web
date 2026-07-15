@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<h2 class="mb-4">📊 VamshiEats Dashboard</h2>
+
+<div class="row">
+
+<div class="col-md-3 mb-3">
+<div class="card bg-primary text-white">
+<div class="card-body">
+<h5>Customers</h5>
+<h2>{{ total_customers }}</h2>
+</div>
+</div>
+</div>
+
+<div class="col-md-3 mb-3">
+<div class="card bg-success text-white">
+<div class="card-body">
+<h5>Orders</h5>
+<h2>{{ total_orders }}</h2>
+</div>
+</div>
+</div>
+
+<div class="col-md-3 mb-3">
+<div class="card bg-warning">
+<div class="card-body">
+<h5>Restaurants</h5>
+<h2>{{ total_restaurants }}</h2>
+</div>
+</div>
+</div>
+
+<div class="col-md-3 mb-3">
+<div class="card bg-danger text-white">
+<div class="card-body">
+<h5>Revenue</h5>
+<h2>₹{{ revenue }}</h2>
+</div>
+</div>
+</div>
+
+</div>
+
+<hr>
+
+<h4>Order Status</h4>
+
+<table class="table table-bordered">
+
+<tr>
+<th>Pending</th>
+<th>Preparing</th>
+<th>Out for Delivery</th>
+<th>Delivered</th>
+</tr>
+
+<tr>
+<td>{{ pending }}</td>
+<td>{{ preparing }}</td>
+<td>{{ out_delivery }}</td>
+<td>{{ delivered }}</td>
+</tr>
+
+</table>
+
+<div class="mt-4">
+
+<a href="{% url 'restaurant_dashboard' %}"
+class="btn btn-success">
+
+🍔 Manage Foods
+
+</a>
+
+<a href="{% url 'restaurant_orders' %}"
+class="btn btn-primary">
+
+📦 Restaurant Orders
+
+</a>
+
+</div>
+
+</div>
+
+{% endblock %}

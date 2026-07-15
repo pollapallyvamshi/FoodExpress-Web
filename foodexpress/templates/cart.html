@@ -2,82 +2,136 @@
 
 {% block content %}
 
+<div class="container mt-4">
+
 <h2 class="mb-4">🛒 My Cart</h2>
 
 {% if cart_items %}
 
-<table class="table table-bordered table-hover">
+<table class="table table-hover align-middle">
 
-    <thead class="table-dark">
-        <tr>
-            <th>Food</th>
-            <th>Price</th>
-            <th>Quantity</th>
-            <th>Item Total</th>
-            <th>Action</th>
-        </tr>
-    </thead>
+<thead class="table-dark">
 
-    <tbody>
+<tr>
+    <th>Food</th>
+    <th>Price</th>
+    <th>Quantity</th>
+    <th>Total</th>
+    <th>Action</th>
+</tr>
 
-    {% for item in cart_items %}
+</thead>
 
-    <tr>
+<tbody>
 
-        <td>{{ item.food_item.name }}</td>
+{% for item in cart_items %}
 
-        <td>₹ {{ item.food_item.price }}</td>
+<tr>
 
-        <td>
-            <a href="/decrease/{{ item.id }}/" class="btn btn-warning btn-sm">-</a>
+<td>
 
-            <strong class="mx-2">{{ item.quantity }}</strong>
+<div class="d-flex align-items-center">
 
-            <a href="/increase/{{ item.id }}/" class="btn btn-success btn-sm">+</a>
-        </td>
+{% if item.food_item.image %}
+<img src="{{ item.food_item.image.url }}"
+width="80"
+height="80"
+class="rounded me-3">
+{% endif %}
 
-        <td>
-            ₹ {{ item.food_item.price|floatformat:2 }}
-        </td>
+<div>
 
-        <td>
-            <a href="/remove/{{ item.id }}/" class="btn btn-danger btn-sm">
-                Remove
-            </a>
-        </td>
+<h5>{{ item.food_item.name }}</h5>
 
-    </tr>
+<small>{{ item.food_item.description }}</small>
 
-    {% endfor %}
+</div>
 
-    </tbody>
+</div>
+
+</td>
+
+<td>₹{{ item.food_item.price }}</td>
+
+<td>
+
+<a href="{% url 'decrease_quantity' item.id %}"
+class="btn btn-danger btn-sm">−</a>
+
+<strong class="mx-2">{{ item.quantity }}</strong>
+
+<a href="{% url 'increase_quantity' item.id %}"
+class="btn btn-success btn-sm">+</a>
+
+</td>
+
+<td>
+
+₹{{ item.food_item.price|floatformat:2 }} × {{ item.quantity }}
+
+</td>
+
+<td>
+
+<a href="{% url 'remove_from_cart' item.id %}"
+class="btn btn-outline-danger">
+
+🗑 Remove
+
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
 
 </table>
 
-<h3 class="text-end">
-    Grand Total: ₹ {{ total }}
-</h3>
+<div class="card shadow p-4">
 
-<a href="/restaurants/" class="btn btn-primary">
-    Continue Shopping
+<h4>Order Summary</h4>
+
+<hr>
+
+<h5>Total Amount
+
+<span class="float-end">
+
+₹{{ total }}
+
+</span>
+
+</h5>
+
+<a href="{% url 'checkout' %}"
+class="btn btn-success mt-3 w-100">
+
+Proceed to Checkout →
+
 </a>
 
-<a href="/checkout/" class="btn btn-success">
-    Proceed to Checkout
-</a>
+</div>
 
 {% else %}
 
-<div class="text-center mt-5">
+<div class="alert alert-warning text-center">
 
-    <h3>Your cart is empty</h3>
+<h4>Your cart is empty 😔</h4>
 
-    <a href="/restaurants/" class="btn btn-primary">
-        Browse Restaurants
-    </a>
+<a href="/restaurants/"
+class="btn btn-primary mt-3">
+
+Browse Restaurants
+
+</a>
 
 </div>
 
 {% endif %}
+
+</div>
 
 {% endblock %}

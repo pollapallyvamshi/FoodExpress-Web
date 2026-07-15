@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+<h2>🛵 Delivery Dashboard</h2>
+
+<table class="table table-bordered">
+
+<tr>
+
+<th>Order</th>
+<th>Customer</th>
+<th>Address</th>
+<th>Status</th>
+
+</tr>
+
+{% for order in orders %}
+
+<tr>
+
+<td>#{{ order.id }}</td>
+
+<td>{{ order.customer.name }}</td>
+
+<td>{{ order.customer.address }}</td>
+
+<td>{{ order.status }}</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+
+<td colspan="4">
+
+No Orders Assigned
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+{% endblock %}

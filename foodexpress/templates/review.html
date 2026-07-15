@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>{{ restaurant.name }}</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+{{ form.as_p }}
+
+<button class="btn btn-primary">
+
+Submit Review
+
+</button>
+
+</form>
+
+<hr>
+
+<h3>Customer Reviews</h3>
+
+{% for review in reviews %}
+
+<div class="card mt-3">
+
+<div class="card-body">
+
+<h5>
+
+⭐ {{ review.rating }}/5
+
+</h5>
+
+<p>
+
+{{ review.comment }}
+
+</p>
+
+<small>
+
+By {{ review.customer.name }}
+
+</small>
+
+</div>
+
+</div>
+
+{% empty %}
+
+<p>No reviews yet.</p>
+
+{% endfor %}
+
+{% endblock %}

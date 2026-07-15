@@ -2,44 +2,66 @@
 
 {% block content %}
 
-<h2>Checkout</h2>
+<div class="container mt-4">
 
-<table class="table">
+    <h2>Checkout</h2>
 
-<tr>
-<th>Food</th>
-<th>Quantity</th>
-<th>Price</th>
-</tr>
+    <hr>
 
-{% for item in cart_items %}
+    <h4>Total Amount : ₹{{ total }}</h4>
 
-<tr>
+    <form method="POST">
+        {% csrf_token %}
 
-<td>{{ item.food_item.name }}</td>
+        <div class="mb-3">
+            <label>Coupon Code</label>
+            <input
+                type="text"
+                name="coupon"
+                class="form-control"
+                placeholder="Enter coupon code">
+        </div>
 
-<td>{{ item.quantity }}</td>
+        <button
+            type="submit"
+            class="btn btn-primary">
+            Apply Coupon
+        </button>
+    </form>
 
-<td>₹ {{ item.food_item.price }}</td>
+    <br>
 
-</tr>
+    <h5>Discount : ₹{{ discount }}</h5>
 
-{% endfor %}
+    <h3>Final Total : ₹{{ final_total }}</h3>
 
-</table>
+    <hr>
 
-<h3>Total Amount : ₹ {{ total }}</h3>
+    <form method="POST">
+        {% csrf_token %}
+    <div class="mb-3">
+    <label class="form-label"><strong>Select Payment Method</strong></label>
 
-<form method="POST">
+    <select name="payment_method" class="form-select">
 
-{% csrf_token %}
+        <option value="Cash on Delivery">
+            Cash on Delivery
+        </option>
 
-<button class="btn btn-success btn-lg">
+        <option value="Online Payment">
+            Online Payment
+        </option>
 
-Place Order
+    </select>
+</div>
+        <button
+            type="submit"
+            class="btn btn-success">
+            Place Order
+        </button>
 
-</button>
+    </form>
 
-</form>
+</div>
 
 {% endblock %}
