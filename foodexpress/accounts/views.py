@@ -14,28 +14,10 @@ from django.http import HttpResponse
 
 from django.db.models import Q
 
+from django.http import HttpResponse
+
 def home(request):
-
-    search = request.GET.get("search")
-
-    restaurants = Restaurant.objects.all()
-
-    foods = FoodItem.objects.all()
-
-    if search:
-
-        restaurants = restaurants.filter(
-            Q(name__icontains=search)
-        )
-
-        foods = foods.filter(
-            Q(name__icontains=search)
-        )
-
-    return render(request, "home.html", {
-        "restaurants": restaurants,
-        "foods": foods
-    })
+    return HttpResponse("VamshiEats is Live!")
 
 def register(request):
 
