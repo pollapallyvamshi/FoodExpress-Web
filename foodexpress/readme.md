@@ -1,137 +1,99 @@
-# 🍽 VamshiEats - Online Food Ordering System
+# 🍽️ VamshiEats
 
-## 📖 Overview
+A full-stack online food ordering web application built using Django that allows customers to browse restaurants, order food, track orders, and manage their profiles.
 
-VamshiEats is a full-stack food ordering web application developed using Django and MySQL. It allows customers to browse restaurants, order food online, manage their profiles, and track their orders. Restaurant owners can manage menus and update order statuses through a dedicated dashboard.
+## 🚀 Live Demo
+https://vamshieats-1.onrender.com
+
+## 💻 GitHub Repository
+https://github.com/pollapallyvamshi/VamshiEats
 
 ---
 
-## 🚀 Features
-
-### 👤 Customer
+## Features
 
 - User Registration & Login
-- Browse Restaurants
-- View Food Menu
-- Add to Cart
-- Update Cart Quantity
-- Apply Coupons
-- Checkout
-- View Order History
-- Download Invoice
-- Favorite Restaurants/Foods
-- Submit Reviews
-- Profile Management
-
-### 🍽 Restaurant Owner
-
+- Restaurant Listing
+- Food Menu Management
+- Shopping Cart
+- Checkout System
+- Order Tracking
+- Favorites
+- Invoice Download (PDF)
 - Restaurant Dashboard
-- Add Food Items
-- Edit Food Items
-- Delete Food Items
-- View Customer Orders
-- Update Order Status
+- Delivery Dashboard
+- Admin Dashboard
+- User Profile Management
 
 ---
 
-## 🛠 Technologies Used
+## Tech Stack
 
+### Backend
 - Python
 - Django
-- MySQL
+
+### Frontend
 - HTML5
 - CSS3
 - Bootstrap 5
 - JavaScript
-- Git
-- GitHub
+
+### Database
+- SQLite
+
+### Deployment
+- Render
+- Gunicorn
+- WhiteNoise
 
 ---
 
-## 📂 Project Structure
-
-```
-VamshiEats/
-│
-├── accounts/
-├── foodexpress/
-├── templates/
-├── static/
-├── media/
-├── manage.py
-├── requirements.txt
-└── README.md
-```
-
----
-
-## ⚙ Installation
-
-Clone the repository
+## Installation
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/VamshiEats.git
-```
+git clone https://github.com/pollapallyvamshi/VamshiEats.git
 
-Create Virtual Environment
+cd foodexpress
 
-```bash
-python -m venv venv
-```
-
-Activate Environment
-
-Windows
-
-```bash
-venv\Scripts\activate
-```
-
-Install Dependencies
-
-```bash
 pip install -r requirements.txt
-```
 
-Run Migrations
-
-```bash
 python manage.py migrate
-```
 
-Start Server
-
-```bash
 python manage.py runserver
 ```
 
 ---
 
-## 📸 Screenshots
+## Project Structure
 
-- Home Page
-- Login
-- Restaurant List
-- Food Menu
-- Shopping Cart
-- Checkout
-- Orders
-- Restaurant Dashboard
-
-(Add screenshots after deployment.)
-
----
-
-## 👨‍💻 Developed By
-
-**Pollapally Vamshi Krishna**
-
-B.Tech - Computer Science & Engineering (2025)
-
-Python | Django | MySQL Developer
+```
+foodexpress/
+│
+├── accounts/
+├── templates/
+├── static/
+├── media/
+├── manage.py
+├── requirements.txt
+└── db.sqlite3
+```
 
 ---
 
-## 📄 License
+## Future Improvements
 
-This project is developed for educational and portfolio purposes.
+- Online Payment Gateway
+- Email Notifications
+- PostgreSQL Database
+- Docker Support
+- REST API
+- Mobile Application
+
+---
+
+## Author
+
+Pollapally Vamshi Krishna
+
+Hyderabad, India
