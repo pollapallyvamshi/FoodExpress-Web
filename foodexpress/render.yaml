@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: foodexpress
+    env: python
+    rootDir: foodexpress
+    buildCommand: "./build.sh"
+    startCommand: "gunicorn foodexpress.wsgi:application"
